@@ -1,0 +1,1 @@
+Read docs/api.md and docs/integration.md. Keep backend setup and application policy in hosts. Run standalone Meson tests and repeat with host ImGui definitions. Keep imgui_internal.h confined to tests. Do not publish without approval.
