@@ -71,3 +71,33 @@ void progress(float fraction, const char* status) {
     ImGui::TextUnformatted(status);
 }
 }
+
+namespace pshon::ui {
+void settings_panel(const char* label, char* text, size_t capacity, bool& enabled) {
+    ImGui::PushID(label);
+    if (ImGui::BeginChild("panel", {0, 0}, ImGuiChildFlags_Borders | ImGuiChildFlags_AutoResizeY)) {
+        ImGui::SeparatorText(label);
+        ImGui::Checkbox("Enabled", &enabled);
+        ImGui::BeginDisabled(!enabled);
+        ImGui::InputText("Value", text, capacity);
+        ImGui::EndDisabled();
+    }
+    ImGui::EndChild();
+    ImGui::PopID();
+}
+
+void diagnostic(const char* label, const char* value) {
+    ImGui::TextDisabled("%s", label);
+    ImGui::SameLine();
+    ImGui::TextUnformatted(value);
+}
+
+void notice(const char* id, const char* message, bool& visible) {
+    if (!visible) return;
+    ImGui::PushID(id);
+    if (ImGui::SmallButton("Dismiss")) visible = false;
+    ImGui::SameLine();
+    ImGui::TextWrapped("%s", message);
+    ImGui::PopID();
+}
+}

@@ -30,3 +30,9 @@ void apply_theme(bool dark, float scale, ImVec4 accent);
 bool confirm(const char* id, const char* message);
 void progress(float fraction, const char* status);
 }
+
+namespace pshon::ui {
+void settings_panel(const char* label, char* text, size_t capacity, bool& enabled);
+void diagnostic(const char* label, const char* value);
+void notice(const char* id, const char* message, bool& visible);
+}

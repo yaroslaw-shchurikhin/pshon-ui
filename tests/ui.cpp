@@ -4,7 +4,7 @@
 #include <imgui_internal.h>
 #include <string>
 
-void gallery();
+#include "../examples/gallery.hpp"
 
 TEST_CASE("independent styles and DPI") {
     pshon::ui::theme_t theme{true, 6, 5, 6, 8, 5, 5, {12, 10}, {9, 5}, {9, 7}, {7, 4}};
@@ -44,7 +44,9 @@ TEST_CASE("host context and disabled scopes") {
     pshon::ui::hover_tooltip(true, true, "normal", "100% disabled");
     CHECK(ctx->Windows.Size == windows + 1);
     ImGui::End();
-    gallery();
+    gallery_state_t state;
+    gallery(state);
+    CHECK(state.enabled);
     ImGui::Render();
     CHECK(ImGui::GetCurrentContext() == ctx);
     ImGui::DestroyContext(ctx);

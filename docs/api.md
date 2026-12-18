@@ -15,3 +15,5 @@ Inside a window, button returns native activation, respects parent disabled scop
 Call item_tooltip immediately after the item. Pass ImGuiHoveredFlags_AllowWhenDisabled for disabled hints. For custom drawing, capture hover first and pass it to hover_tooltip. Disabled text overrides the regular text only when present and disabled. Null text suppresses the hint. Strings are borrowed for the call and displayed literally. Invalid context, frame or stack usage follows ImGui assertion behavior.
 
 apply_theme(dark, positive_scale, accent) resets palette, spacing and font scale before drawing. OpenPopup(id) then call confirm(id, message) every frame for a modal returning true on OK. progress(fraction, status) displays a 0..1 bar and literal text. Use native ImGui inputs, tabs and checkboxes in the same context.
+
+settings_panel draws a bordered block with a toggle and text input. Keep the mutable NUL-terminated buffer and enabled flag in caller state. diagnostic displays a literal label and value. notice takes a unique ID, message and caller-owned visibility flag, clearing the flag on dismissal. The gallery demonstrates native tabs and per-view state.
